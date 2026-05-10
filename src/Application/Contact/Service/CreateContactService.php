@@ -23,7 +23,8 @@ final readonly class CreateContactService
       ->setName($request->name)
       ->setEmail($request->email)
       ->setPhone($request->phone)
-      ->setMessage($request->message);
+      ->setMessage($request->message)
+      ->setSource($request->source);
 
     $this->entityManager->persist($contact);
     $this->entityManager->flush();
