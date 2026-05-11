@@ -6,7 +6,7 @@ namespace App\Application\Contact\DTO;
 
 use App\Domain\Contact\Enum\ContactSource;
 
-final readonly class CreateContactRequest
+final class CreateContactRequest
 {
   public function __construct(
     public string $name,
