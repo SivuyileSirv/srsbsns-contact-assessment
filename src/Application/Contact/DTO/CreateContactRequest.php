@@ -9,11 +9,11 @@ use App\Domain\Contact\Enum\ContactSource;
 final class CreateContactRequest
 {
   public function __construct(
-    public string $name,
-    public string $email,
-    public string $phone,
-    public string $message,
-    public ContactSource $source,
+    public ?string $name = null,
+    public ?string $email = null,
+    public ?string $phone = null,
+    public ?string $message = null,
+    public ContactSource $source = ContactSource::Website,
   ) {
   }
 }
