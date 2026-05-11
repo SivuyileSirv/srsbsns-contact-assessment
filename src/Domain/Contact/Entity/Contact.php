@@ -10,7 +10,7 @@ use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: \App\Domain\Contact\Repository\ContactRepository::class)]
 #[ORM\Table(name: 'contacts')]
 class Contact
 {
