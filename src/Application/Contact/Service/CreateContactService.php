@@ -6,12 +6,14 @@ namespace App\Application\Contact\Service;
 
 use App\Application\Contact\DTO\CreateContactRequest;
 use App\Domain\Contact\Entity\Contact;
+use App\Infrastructure\Mail\ContactNotificationMailer;
 use Doctrine\ORM\EntityManagerInterface;
 
 final readonly class CreateContactService
 {
   public function __construct(
     private EntityManagerInterface $entityManager,
+    private ContactNotificationMailer $contactNotificationMailer,
   ) {
   }
 
@@ -20,14 +22,17 @@ final readonly class CreateContactService
     $contact = new Contact();
 
     $contact
-      ->setName($request->name)
-      ->setEmail($request->email)
-      ->setPhone($request->phone)
-      ->setMessage($request->message)
+      ->setName((string) $request->name)
+      ->setEmail((string) $request->email)
+      ->setPhone((string) $request->phone)
+      ->setMessage((string) $request->message)
       ->setSource($request->source);
 
     $this->entityManager->persist($contact);
     $this->entityManager->flush();
+
+    $this->contactNotificationMailer->sendUserConfirmation($contact);
+    $this->contactNotificationMailer->sendAdminNotification($contact);
 
     return $contact;
   }
