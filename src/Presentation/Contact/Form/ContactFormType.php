@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Presentation\Contact\Form;
 
 use App\Application\Contact\DTO\CreateContactRequest;
+use Karser\Recaptcha3Bundle\Form\Recaptcha3Type;
+use Karser\Recaptcha3Bundle\Validator\Constraints\Recaptcha3;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -71,6 +73,11 @@ final class ContactFormType extends AbstractType
           'placeholder' => 'Tell us how we can help you...',
           'rows' => 6,
         ],
+      ])
+
+      ->add('captcha', Recaptcha3Type::class, [
+        'constraints' => new Recaptcha3(),
+        'action_name' => 'contact',
       ]);
   }
 
